@@ -84,7 +84,7 @@ DB_PASSWORD=senha
 
 ## Arquitetura
 
-# O projeto segue uma abordagem baseada em:
+O projeto segue uma abordagem baseada em:
 
 - Service Layer
 - DTOs para transporte de dados
@@ -94,7 +94,7 @@ DB_PASSWORD=senha
 - Controle de concorrência com lockForUpdate
 
 ## Objetivo
-# Este projeto foi desenvolvido com foco em:
+Este projeto foi desenvolvido com foco em:
 
 - Portfólio backend
 - Demonstração de boas práticas
