@@ -57,9 +57,9 @@ Focado em demonstrar boas práticas de arquitetura backend com Laravel.
 
 ## Edite o .env
 
-DB_DATABASE=nome_do_banco
-DB_USERNAME=root
-DB_PASSWORD=senha
+- DB_DATABASE=nome_do_banco
+- DB_USERNAME=root
+- DB_PASSWORD=senha
 
 ## Rodar migrations
 
