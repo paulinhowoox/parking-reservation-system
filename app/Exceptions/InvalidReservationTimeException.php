@@ -4,5 +4,10 @@ namespace App\Exceptions;
 
 class InvalidReservationTimeException extends \Exception
 {
-    protected $message = 'Reservation cannot be created in the past.';
+    public function __construct(
+        string $message = 'Reservation cannot be created in the past.',
+        int $code = 422
+    ) {
+        parent::__construct($message, $code);
+    }
 }
