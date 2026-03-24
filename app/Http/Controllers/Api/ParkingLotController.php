@@ -3,17 +3,19 @@
 namespace App\Http\Controllers\Api;
 
 use App\Data\AvailabilityData;
-use App\Enums\ParkingLotStatus;
+use App\Data\ParkingLotData;
+use App\Data\UpdateParkingLotData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ParkingLotRequest;
 use App\Http\Resources\ParkingLotResource;
 use App\Models\ParkingLot;
+use App\Services\ParkingLotService;
 use App\Services\ReservationService;
 use Illuminate\Http\Request;
 
 class ParkingLotController extends Controller
 {
-    public function __construct(private ReservationService $reservation){}
+    public function __construct(private ReservationService $reservation, private ParkingLotService $parkingLotService){}
     /**
      * Display a listing of the resource.
      */
@@ -29,64 +31,45 @@ class ParkingLotController extends Controller
      */
     public function store(ParkingLotRequest $request)
     {
-        $data = $request->validated();
-        $data['status'] = ParkingLotStatus::ACTIVE;
+        $parking = $this->parkingLotService->create(
+            ParkingLotData::fromArray($request->validated())
+        );
 
-        $parking = ParkingLot::create($data);
-
-        if ($parking) {
-            return response()->json([
-                'type' => 'success',
-                'title' => 'Sucesso',
-                'message' => "Estacionamento cadastrado com sucesso!"
-            ], 200);
-        } else {
-            return response()->json([
-                'type' => 'error',
-                'title' => 'Erro',
-                'message' => "Algo deu errado!"
-            ], 422);
-        }
-
-        return response()->json($parking, 201);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
+        return $this->success(
+            $parking,
+            'Parking lot created successfully',
+            201
+        );
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(ParkingLotRequest $request, ParkingLot $parkingLot)
     {
-        $parking = ParkingLot::findOrFail($id);
+        $parking = $this->parkingLotService->update(
+            $parkingLot,
+            UpdateParkingLotData::fromArray($request->validated())
+        );
 
-        if (!$parking) {
-            return back()->with('error', 'Estacionamento não encontrado');
-        }
+        return $this->success(
+            $parking,
+            'Parking lot updated successfully'
+        );
+    }
 
-        $parking->update($request->all());
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(ParkingLot $parkingLot)
+    {
+        $this->parkingLotService->delete($parkingLot);
 
-        if ($parking) {
-            return response()->json([
-                'type' => 'success',
-                'title' => 'Sucesso',
-                'message' => "Estacionamento atualizado com sucesso!"
-            ], 200);
-        } else {
-            return response()->json([
-                'type' => 'error',
-                'title' => 'Erro',
-                'message' => "Algo deu errado!"
-            ], 422);
-        }
-
-        return response()->json($parking, 200);
+        return $this->success(
+            null,
+            'Parking lot deleted successfully',
+            204
+        );
     }
 
     public function availability(Request $request)
@@ -103,35 +86,5 @@ class ParkingLotController extends Controller
         return response()->json(
             $this->reservation->availability($data)
         );
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        $parking = ParkingLot::findOrFail($id);
-
-        if (!$parking) {
-            return back()->with('error', 'Estacionamento não encontrado.');
-        }
-
-        $parking->delete();
-
-        if ($parking) {
-            return response()->json([
-                'type' => 'success',
-                'title' => 'Sucesso',
-                'message' => "Estacionamento excluído com sucesso!"
-            ], 200);
-        } else {
-            return response()->json([
-                'type' => 'error',
-                'title' => 'Erro',
-                'message' => "Algo deu errado!"
-            ], 422);
-        }
-
-        return response()->json(null, 204);
     }
 }
