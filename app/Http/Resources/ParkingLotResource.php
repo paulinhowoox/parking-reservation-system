@@ -18,9 +18,11 @@ class ParkingLotResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'address' => $this->address,
+            'phone' => $this->phone,
             'total_spots' => $this->total_spots,
             'opens_at' => $this->opens_at,
             'closes_at' => $this->closes_at,
+            'open_24h' => $this->open_24h,
             'is_open' => $this->is_open
         ];
     }
