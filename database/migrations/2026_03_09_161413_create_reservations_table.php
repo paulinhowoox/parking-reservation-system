@@ -27,6 +27,7 @@ return new class extends Migration
 
             $table->timestamp('start_time');
             $table->timestamp('end_time');
+            $table->timestamp('expires_at')->nullable();
             $table->decimal('total_price', 10, 2);
 
             $table->enum('status', [
