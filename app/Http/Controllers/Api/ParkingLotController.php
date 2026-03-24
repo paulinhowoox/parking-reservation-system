@@ -2,21 +2,24 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Data\AvailabilityData;
 use App\Enums\ParkingLotStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ParkingLotRequest;
+use App\Http\Resources\ParkingLotResource;
 use App\Models\ParkingLot;
+use App\Services\ReservationService;
 use Illuminate\Http\Request;
 
 class ParkingLotController extends Controller
 {
+    public function __construct(private ReservationService $reservation){}
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $parkings = ParkingLot::orderBy('name', 'asc');
-        $parkings = $parkings->paginate(10);
+        $parkings = ParkingLotResource::collection(ParkingLot::orderBy('name', 'asc')->paginate(10));
 
         return $parkings;
     }
@@ -86,6 +89,22 @@ class ParkingLotController extends Controller
         return response()->json($parking, 200);
     }
 
+    public function availability(Request $request)
+    {
+        $validated = $request->validate([
+            'start' => ['required', 'date'],
+            'end' => ['required', 'date', 'after:start'],
+            'active' => ['nullable', 'boolean'],
+            'open_now' => ['nullable', 'boolean'],
+        ]);
+
+        $data = AvailabilityData::fromArray($validated);
+
+        return response()->json(
+            $this->reservation->availability($data)
+        );
+    }
+
     /**
      * Remove the specified resource from storage.
      */
@@ -94,7 +113,7 @@ class ParkingLotController extends Controller
         $parking = ParkingLot::findOrFail($id);
 
         if (!$parking) {
-            return back()->with('error', 'Estacionamento não encontrado');
+            return back()->with('error', 'Estacionamento não encontrado.');
         }
 
         $parking->delete();

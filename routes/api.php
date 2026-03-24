@@ -20,10 +20,12 @@ Route::prefix('v1')->group(function () {
     Route::post('parking-lots', [ParkingLotController::class, 'store']);
     Route::put('parking-lots/{parkingLot}', [ParkingLotController::class, 'update']);
     Route::delete('parking-lots/{parkingLot}', [ParkingLotController::class, 'destroy']);
+    Route::get('parking-lots/open', [ParkingLotController::class, 'open']);
+    Route::get('parking-lots/availability', [ParkingLotController::class, 'availability']);
 
     Route::get('reservations', [ReservationController::class, 'index']);
 
-    Route::post('parking-lots/{parkingLot}/reservations', [ReservationController::class, 'store']);
+    Route::post('parking-lots/{parkingLot}/reservations', [ReservationController::class, 'reservations']);
 
     Route::post('auth/login', [AuthController::class, 'loginUser']);
     Route::get('firstpage', [AuthController::class, 'firstpage']);

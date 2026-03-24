@@ -31,7 +31,7 @@ class ReservationController extends Controller
      * Store a newly created resource in storage.
      */
 
-    public function store(ReservationRequest $request, ParkingLot $parkingLot)
+    public function reservations(ReservationRequest $request, ParkingLot $parkingLot)
     {
         $reservationData = ReservationData::fromArray($request->validated());
 

@@ -26,8 +26,10 @@ class ReservationRequest extends FormRequest
         return [
             'user_id' => ['required', 'integer'],
             'car_id' => ['required', 'integer'],
+            // 'parking_lot_id' => ['required', 'integer'],
             'start_time' => 'required|date_format:Y-m-d H:i|after_or_equal:' . now()->addMinutes(15)->format('Y-m-d H:i'),
             'end_time'   => 'required|date_format:Y-m-d H:i|after:start_time',
+            'expires_at' => 'nullable|date_format:Y-m-d H:i',
             'status' => ['required', new Enum(ReservationStatus::class)]
         ];
     }

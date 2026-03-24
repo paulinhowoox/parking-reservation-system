@@ -12,6 +12,7 @@ class ReservationData
         public int $carId,
         public Carbon $startTime,
         public Carbon $endTime,
+        // public Carbon $expiresAt,
         public ReservationStatus $status
     ) {}
 
@@ -22,6 +23,7 @@ class ReservationData
             carId: $data['car_id'],
             startTime: Carbon::parse($data['start_time']),
             endTime: Carbon::parse($data['end_time']),
+            // expiresAt: Carbon::parse($data['expires_at']),
             status: ReservationStatus::PENDING
         );
     }
